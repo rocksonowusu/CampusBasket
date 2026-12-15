@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Caveat, Figtree, Roboto_Slab } from "next/font/google";
+import { Bricolage_Grotesque, Caveat, Figtree } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { CartProvider } from "@/components/CartProvider";
 import { CartDrawer } from "@/components/CartDrawer";
@@ -11,7 +12,15 @@ import { store } from "@/lib/config";
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat", weight: ["600", "700"] });
-const slab = Roboto_Slab({ subsets: ["latin"], variable: "--font-roboto-slab", weight: ["700", "800"] });
+// Wordmark font, self-hosted (src/fonts, Apache-2.0) so builds never depend on fetching it from Google.
+const slab = localFont({
+  src: [
+    { path: "../fonts/roboto-slab-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "../fonts/roboto-slab-latin-800-normal.woff2", weight: "800", style: "normal" },
+  ],
+  variable: "--font-roboto-slab",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: `${store.name} — ${store.tagline}`,
