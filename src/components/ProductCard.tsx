@@ -4,6 +4,7 @@ import type { Product } from "@/lib/types";
 import { money, percentOff } from "@/lib/format";
 import { ProductArt } from "./ProductArt";
 import { useCart } from "./CartProvider";
+import { flyToBasket } from "@/lib/fly";
 
 function BasketIcon({ className = "h-[18px] w-[18px]" }: { className?: string }) {
   return (
@@ -24,7 +25,10 @@ function AddControl({ p }: { p: Product }) {
   if (qty === 0) {
     return (
       <button
-        onClick={() => add(p)}
+        onClick={(e) => {
+          add(p);
+          flyToBasket(e.currentTarget.closest("article")?.querySelector("[data-fly]"));
+        }}
         aria-label={`Add ${p.name} to basket`}
         className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line text-forest transition hover:border-leaf hover:bg-leaf hover:text-white active:scale-90"
       >
@@ -71,7 +75,7 @@ export function ProductCard({ product: p }: { product: Product }) {
 
   return (
     <article className="group flex h-full flex-col rounded-2xl bg-white p-2 shadow-soft transition hover:shadow-[0_12px_28px_-16px_rgba(23,63,42,0.35)]">
-      <div className="relative overflow-hidden rounded-xl">
+      <div data-fly className="relative overflow-hidden rounded-xl">
         <ProductArt
           art={p.art}
           category={p.category}
@@ -108,7 +112,7 @@ export function BoxCard({ product: p }: { product: Product }) {
   const save = p.marketPrice - p.price;
   return (
     <article className="group flex h-full flex-col rounded-2xl bg-white p-2 shadow-soft transition hover:shadow-[0_12px_28px_-16px_rgba(23,63,42,0.35)]">
-      <div className="relative overflow-hidden rounded-xl">
+      <div data-fly className="relative overflow-hidden rounded-xl">
         <ProductArt art={p.art} category={p.category} image={p.image} alt={p.name} className="aspect-[16/10] w-full transition duration-300 group-hover:scale-[1.03]" />
         {off > 0 && <span className="absolute left-2 top-2 rounded-md bg-tomato px-1.5 py-0.5 text-[12px] font-bold text-white">−{off}%</span>}
       </div>

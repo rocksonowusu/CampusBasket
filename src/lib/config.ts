@@ -1,7 +1,7 @@
 // Everything a team member might want to tweak without touching components.
 
 export const store = {
-  name: "Campus Basket",
+  name: "Stephiii",
   tagline: "Farm-gate groceries for students",
   currency: "GH₵", // change to "$", "₦", "KSh", ... if needed
   supportPhone: "020 000 0000",

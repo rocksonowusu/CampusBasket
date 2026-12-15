@@ -5,6 +5,7 @@ import type { Product } from "@/lib/types";
 import { categories, type CategoryId } from "@/lib/config";
 import { money, percentOff } from "@/lib/format";
 import { BoxCard, ProductCard } from "./ProductCard";
+import { Reveal } from "./Reveal";
 
 type Sort = "featured" | "price" | "savings";
 type View = "aisles" | "deals" | CategoryId;
@@ -15,8 +16,10 @@ function sortList(list: Product[], sort: Sort) {
   return list;
 }
 
-export function ShopGrid({ products }: { products: Product[] }) {
-  const [view, setView] = useState<View>("aisles");
+export function ShopGrid({ products, initialView = "aisles" }: { products: Product[]; initialView?: string }) {
+  const [view, setView] = useState<View>(
+    initialView === "deals" || categories.some((c) => c.id === initialView) ? (initialView as View) : "aisles",
+  );
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("featured");
   const topRef = useRef<HTMLDivElement>(null);
@@ -26,6 +29,11 @@ export function ShopGrid({ products }: { products: Product[] }) {
     const c: Record<string, number> = {};
     active.forEach((p) => (c[p.category] = (c[p.category] ?? 0) + 1));
     return c;
+  }, [active]);
+  const thumbs = useMemo(() => {
+    const t: Record<string, string | undefined> = {};
+    categories.forEach((c) => (t[c.id] = active.find((p) => p.category === c.id && p.image)?.image));
+    return t;
   }, [active]);
 
   const search = q.trim().toLowerCase();
@@ -56,18 +64,18 @@ export function ShopGrid({ products }: { products: Product[] }) {
 
       <div ref={topRef} className="scroll-mt-32 pt-12">
         {/* Controls */}
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+        <div className="flex flex-col gap-3 2xl:flex-row 2xl:items-center 2xl:justify-between">
+          <div className="no-scrollbar order-2 -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0 2xl:order-1">
             <Chip active={view === "aisles"} onClick={() => go("aisles")}>All aisles</Chip>
             {categories.map((c) => (
-              <Chip key={c.id} active={view === c.id} onClick={() => go(c.id)}>
+              <Chip key={c.id} active={view === c.id} onClick={() => go(c.id)} image={thumbs[c.id]}>
                 {c.name}
                 <span className="ml-1.5 opacity-50">{counts[c.id] ?? 0}</span>
               </Chip>
             ))}
           </div>
-          <div className="flex gap-2">
-            <label className="relative flex-1 lg:w-64 lg:flex-none">
+          <div className="order-1 flex gap-2 2xl:order-2">
+            <label className="relative flex-1 2xl:w-64 2xl:flex-none">
               <span className="sr-only">Search groceries</span>
               <svg viewBox="0 0 20 20" className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <circle cx="9" cy="9" r="6" />
@@ -77,13 +85,13 @@ export function ShopGrid({ products }: { products: Product[] }) {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search tomatoes, gari, eggs…"
-                className="w-full rounded-full border border-line bg-white py-2.5 pl-10 pr-4 text-base outline-none sm:text-sm focus:border-leaf focus:ring-2 focus:ring-sprout"
+                className="w-full rounded-full border border-transparent bg-white py-3 pl-10 pr-4 text-base shadow-soft outline-none transition sm:py-2.5 sm:text-sm focus:border-leaf focus:ring-2 focus:ring-sprout"
               />
             </label>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as Sort)}
-              className="rounded-full border border-line bg-white px-3 py-2.5 text-base outline-none focus:border-leaf sm:text-sm"
+              className="rounded-full border border-transparent bg-white px-3 py-2.5 text-base shadow-soft outline-none focus:border-leaf sm:text-sm"
               aria-label="Sort"
             >
               <option value="featured">Featured</option>
@@ -100,7 +108,7 @@ export function ShopGrid({ products }: { products: Product[] }) {
               if (items.length === 0) return null;
               const boxes = c.id === "boxes";
               return (
-                <div key={c.id} className="space-y-12">
+                <Reveal key={c.id} className="space-y-12">
                   <Aisle title={c.name} blurb={c.blurb} count={items.length} onSeeAll={() => go(c.id)}>
                     {items.map((p) => (
                       <div key={p.id} className={`shrink-0 snap-start ${boxes ? "w-[300px] sm:w-[360px]" : "w-[172px] sm:w-[196px] lg:w-[212px]"}`}>
@@ -109,7 +117,7 @@ export function ShopGrid({ products }: { products: Product[] }) {
                     ))}
                   </Aisle>
                   {i === 1 && <TrustStrip />}
-                </div>
+                </Reveal>
               );
             })}
           </div>
@@ -125,14 +133,16 @@ export function ShopGrid({ products }: { products: Product[] }) {
               </button>
             </div>
             {results.length > 0 ? (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
-                {results.map((p) =>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+                {results.map((p, i) =>
                   p.category === "boxes" ? (
-                    <div key={p.id} className="col-span-2">
+                    <Reveal key={p.id} className="col-span-2" delay={(i % 4) * 70}>
                       <BoxCard product={p} />
-                    </div>
+                    </Reveal>
                   ) : (
-                    <ProductCard key={p.id} product={p} />
+                    <Reveal key={p.id} delay={(i % 4) * 70}>
+                      <ProductCard product={p} />
+                    </Reveal>
                   ),
                 )}
               </div>
@@ -327,15 +337,19 @@ function ArrowButton({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
   );
 }
 
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+function Chip({ active, onClick, children, image }: { active: boolean; onClick: () => void; children: React.ReactNode; image?: string }) {
   return (
     <button
       onClick={onClick}
-      className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
-        active ? "border-forest bg-forest text-paper" : "border-line bg-white text-ink/80 hover:border-leaf hover:text-leaf"
+      className={`flex shrink-0 items-center gap-2 rounded-full py-1.5 text-sm font-semibold transition active:scale-95 ${image ? "pl-1.5 pr-4" : "px-4"} ${
+        active ? "bg-forest text-paper shadow-[0_6px_16px_-8px_rgba(30,99,64,0.8)]" : "bg-white text-ink/80 shadow-soft hover:text-leaf"
       }`}
     >
-      {children}
+      {image && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={image} alt="" className="h-7 w-7 rounded-full object-cover" loading="lazy" />
+      )}
+      <span className="py-0.5">{children}</span>
     </button>
   );
 }

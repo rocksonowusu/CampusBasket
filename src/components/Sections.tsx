@@ -2,6 +2,7 @@ import Link from "next/link";
 import { drop, store } from "@/lib/config";
 import { ProductArt } from "@/components/ProductArt";
 import type { Product } from "@/lib/types";
+import { Reveal } from "@/components/Reveal";
 
 // Content sections shared by the homepage and the /how-it-works, /farms pages.
 
@@ -13,16 +14,16 @@ export function FarmsSection({ products, className = "pt-16 sm:pt-24", head = <S
           <div className="mt-8 grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,2fr)]">
             <figure className="relative min-h-[320px] overflow-hidden rounded-3xl bg-kraft sm:min-h-[420px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/photos/farm-field.jpg" alt="A vegetable farm in Ghana" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+              <img src="/photos/farm-field.jpg" alt="A vegetable farm in Ghana" loading="lazy" className="zoom-scroll absolute inset-0 h-full w-full object-cover" />
               <figcaption className="absolute inset-x-4 bottom-4 rounded-2xl bg-paper p-4 text-forest shadow-sm">
                 <p className="font-hand text-2xl leading-tight">Every cedi saved goes to students, and farmers get paid fairly, on time.</p>
               </figcaption>
             </figure>
           <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:content-start sm:gap-4 sm:overflow-visible sm:px-0">
             {farms.map((f, i) => (
+              <Reveal key={f.name} delay={(i % 4) * 80} className="w-[78%] shrink-0 snap-start sm:w-auto">
               <div
-                key={f.name}
-                className={`relative w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl bg-kraft p-5 sm:w-auto ${i % 2 ? "sm:rotate-[0.4deg]" : "sm:-rotate-[0.4deg]"}`}
+                className={`relative h-full overflow-hidden rounded-2xl bg-kraft p-5 transition duration-300 hover:-translate-y-1 ${i % 2 ? "sm:rotate-[0.4deg]" : "sm:-rotate-[0.4deg]"}`}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -39,6 +40,7 @@ export function FarmsSection({ products, className = "pt-16 sm:pt-24", head = <S
                   {f.items.map((p) => p.name).join(", ")}
                 </p>
               </div>
+              </Reveal>
             ))}
           </div>
           </div>
@@ -74,12 +76,12 @@ export function PageHeader({ kicker, title, sub, image, focus = "center" }: { ki
   return (
     <section className="relative isolate overflow-hidden bg-forest">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" style={{ objectPosition: focus }} />
+      <img src={image} alt="" className="parallax absolute inset-0 -z-10 h-full w-full object-cover" style={{ objectPosition: focus }} />
       <div className="absolute inset-0 -z-10 bg-black/45" />
       <div className="wrap py-10 text-white sm:py-14">
-        <p className="font-hand text-2xl text-yolk sm:text-[1.7rem]">{kicker}</p>
-        <h1 className="mt-1 max-w-3xl font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{title}</h1>
-        {sub && <p className="mt-3 max-w-2xl text-base text-white/85 sm:text-lg">{sub}</p>}
+        <p className="rise font-hand text-2xl text-yolk sm:text-[1.7rem]">{kicker}</p>
+        <h1 style={{ "--d": "90ms" } as React.CSSProperties} className="rise mt-1 max-w-3xl font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">{title}</h1>
+        {sub && <p style={{ "--d": "180ms" } as React.CSSProperties} className="rise mt-3 max-w-2xl text-base text-white/85 sm:text-lg">{sub}</p>}
       </div>
     </section>
   );
@@ -141,7 +143,7 @@ export function CampusSection() {
               src="/photos/campus-students.jpg"
               alt="A big group of Ho Technical University students cheering on campus"
               loading="lazy"
-              className="aspect-[16/9] w-full object-cover object-[center_60%]"
+              className="zoom-scroll aspect-[16/9] w-full object-cover object-[center_60%]"
             />
             <figcaption className="absolute bottom-3 left-3 rounded-lg bg-white/95 px-2.5 py-1 text-xs font-semibold text-forest">
               HTU students, Ho
@@ -153,7 +155,7 @@ export function CampusSection() {
               src="/photos/campus-gate.jpg"
               alt="The Ho Technical University main gate"
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover object-[center_78%]"
+              className="zoom-scroll aspect-[4/3] w-full object-cover object-[center_78%]"
             />
           </figure>
           <figure className="overflow-hidden rounded-2xl">
@@ -162,7 +164,7 @@ export function CampusSection() {
               src="/photos/campus-walk.jpg"
               alt="Students walking along a path on the Ho Technical University campus"
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover"
+              className="zoom-scroll aspect-[4/3] w-full object-cover"
             />
           </figure>
         </div>
@@ -235,7 +237,7 @@ export function HowItWorks({ flush = false }: { flush?: boolean }) {
         )}
         <ol className="no-scrollbar -mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 sm:mx-0 sm:mt-12 sm:px-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
           {steps.map((s, i) => (
-            <li key={s.title} className="w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl bg-forest-2 sm:w-[46%] md:w-auto">
+            <Reveal as="li" key={s.title} delay={i * 120} className="w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl bg-forest-2 sm:w-[46%] md:w-auto">
               <div className="relative">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={s.photo} alt="" loading="lazy" className="aspect-[16/10] w-full object-cover" />
@@ -247,7 +249,7 @@ export function HowItWorks({ flush = false }: { flush?: boolean }) {
                 <h3 className="font-display text-xl font-bold">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-paper/80">{s.body}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>
@@ -338,7 +340,7 @@ export function Faq() {
     <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 pt-16 sm:px-6 sm:pt-24">
       <p className="text-center font-hand text-2xl text-leaf">Good questions</p>
       <h2 className="text-center font-display text-3xl font-bold tracking-tight text-forest sm:text-4xl">Before you order</h2>
-      <div className="mt-8 divide-y divide-hair rounded-2xl bg-white shadow-soft">
+      <Reveal className="mt-8 divide-y divide-hair rounded-2xl bg-white shadow-soft">
         {qs.map((x) => (
           <details key={x.q} className="group px-5 py-4">
             <summary className="flex cursor-pointer items-center justify-between gap-4 font-semibold">
@@ -348,7 +350,7 @@ export function Faq() {
             <p className="mt-3 text-sm leading-relaxed text-ink/75">{x.a}</p>
           </details>
         ))}
-      </div>
+      </Reveal>
     </section>
   );
 }

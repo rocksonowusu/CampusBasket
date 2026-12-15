@@ -4,7 +4,7 @@ import { getProducts } from "@/lib/db";
 import { FarmsSection, PageHeader } from "@/components/Sections";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Our farms · Campus Basket" };
+export const metadata: Metadata = { title: "Our farms · Stephiii" };
 
 export default async function FarmsPage() {
   const products = (await getProducts()).filter((p) => p.active);

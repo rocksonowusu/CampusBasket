@@ -25,22 +25,22 @@ export default function TrackPage() {
         src="/photos/track-bg.jpg"
         alt="A tricycle loaded with sacks of produce on a road in Accra"
         fetchPriority="high"
-        className="absolute inset-0 -z-10 h-full w-full object-cover object-[35%_center]"
+        className="parallax absolute inset-0 -z-10 h-full w-full object-cover object-[35%_center]"
       />
       <div className="absolute inset-0 -z-10 bg-black/45" />
 
       <div className="wrap grid w-full grid-cols-1 items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_440px]">
         <div className="text-white">
-          <p className="font-hand text-[1.8rem] leading-none text-yolk">Where&apos;s my basket?</p>
-          <h1 className="mt-3 max-w-xl font-display text-[2.6rem] font-extrabold leading-[1.03] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.3)] sm:text-6xl">
+          <p className="rise font-hand text-[1.8rem] leading-none text-yolk">Where&apos;s my basket?</p>
+          <h1 style={{ "--d": "90ms" } as React.CSSProperties} className="rise mt-3 max-w-xl font-display text-[2.6rem] font-extrabold leading-[1.03] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.3)] sm:text-6xl">
             From the farm, to the road, to campus.
           </h1>
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">
+          <p style={{ "--d": "180ms" } as React.CSSProperties} className="rise mt-5 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">
             Pop in your pickup code to see exactly where your order is, from the bulk buy to the pickup table.
           </p>
         </div>
 
-        <div className="w-full rounded-2xl bg-white p-6 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:p-8">
+        <div style={{ "--d": "260ms" } as React.CSSProperties} className="rise w-full rounded-2xl bg-white p-6 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,0.55)] sm:p-8">
           <h2 className="font-display text-2xl font-bold text-forest">Track your order</h2>
           <p className="mt-1 text-sm text-muted">Enter the code from your confirmation, like <span className="whitespace-nowrap">CB-7K3Q</span>.</p>
           <form onSubmit={go} className="mt-6 flex gap-2">

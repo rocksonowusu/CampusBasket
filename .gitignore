@@ -12,3 +12,4 @@ data/uploads/
 *.tsbuildinfo
 Everything You Need, All In One Hub.jpg
 .vercel
+.next-build

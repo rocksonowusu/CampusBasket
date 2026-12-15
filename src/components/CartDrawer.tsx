@@ -73,7 +73,7 @@ export function CartDrawer() {
           <>
             <ul className="flex-1 divide-y divide-hair overflow-y-auto px-5">
               {items.map((i) => (
-                <li key={i.id} className="flex gap-3 py-4">
+                <li key={i.id} className="item-in flex gap-3 py-4">
                   <ProductArt art={i.art} image={i.image} alt={i.name} className="h-16 w-16 shrink-0 rounded-xl" />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex justify-between gap-2">
@@ -109,7 +109,7 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={() => setOpen(false)}
-                className="mt-4 block rounded-full bg-forest py-3.5 text-center font-semibold text-paper transition hover:bg-forest-2"
+                className="shine mt-4 block rounded-full bg-forest py-3.5 text-center font-semibold text-paper transition hover:bg-forest-2"
               >
                 Reserve my groceries →
               </Link>

@@ -1,5 +1,5 @@
 /**
- * Campus Basket spinner: a ring whose tail fades in to a bright round head.
+ * Stephiii spinner: a ring whose tail fades in to a bright round head.
  * tone "brand"  → leaf-green tail, yolk head (on light backgrounds)
  * tone "onDark" → white tail, yolk head (on green/dark buttons and photos)
  * tone "current"→ follows the surrounding text colour (inside outlined/light buttons)

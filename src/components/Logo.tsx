@@ -1,22 +1,29 @@
 import { store } from "@/lib/config";
 
-export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
+/**
+ * The Stephiii mark: two rounded slabs split by a diagonal cut.
+ * Drawn in the site's own greens (the original artwork is orange).
+ */
+export function LogoMark({ className = "h-9 w-9", tone = "#2f9a57" }: { className?: string; tone?: string }) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden>
-      <rect width="40" height="40" rx="11" fill="#2e7d4a" />
-      <path d="M20 6c-3 3-4 7-2 11 3-2 5-6 2-11z" fill="#d6ebcf" />
-      <path d="M13 15c3-5 11-5 14 0" stroke="#fbf8f1" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-      <path d="M8 18h24l-3 14c-.3 1.4-1.4 2-2.8 2H13.8c-1.4 0-2.5-.6-2.8-2z" fill="#fbf8f1" />
-      <path d="M14 23v6M20 23v6M26 23v6" stroke="#2e7d4a" strokeWidth="2.2" strokeLinecap="round" />
+    <svg viewBox="-20 -16 430 430" className={className} aria-hidden>
+      <g fill={tone} stroke={tone} strokeWidth="26" strokeLinejoin="round">
+        <path d="M100 8 L245 30 L250 140 L90 258 Z" />
+        <path d="M282 216 L390 262 L370 388 L132 326 Z" />
+      </g>
     </svg>
   );
 }
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, size = "md" }: { light?: boolean; size?: "md" | "lg" }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <LogoMark />
-      <span className={`font-display text-xl font-bold tracking-tight ${light ? "text-paper" : "text-forest"}`}>
+    <span className="flex items-center gap-2">
+      <LogoMark className={size === "lg" ? "h-10 w-10" : "h-8 w-8"} tone={light ? "#d8f0cf" : "#2f9a57"} />
+      <span
+        className={`font-slab font-extrabold leading-none tracking-tight ${size === "lg" ? "text-[1.7rem]" : "text-[1.45rem]"} ${
+          light ? "text-paper" : "text-forest"
+        }`}
+      >
         {store.name}
       </span>
     </span>

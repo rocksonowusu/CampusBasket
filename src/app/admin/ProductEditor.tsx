@@ -275,7 +275,7 @@ export function ProductEditor({
                         className={`${field} mt-2`}
                         value={d.farm}
                         onChange={(e) => set("farm", e.target.value)}
-                        placeholder={d.category === "boxes" ? "Packed by the Campus Basket team" : "Farm or seller name"}
+                        placeholder={d.category === "boxes" ? "Packed by the Stephiii team" : "Farm or seller name"}
                       />
                     )}
                     <a href="/admin/suppliers" className="mt-1.5 inline-block text-xs font-semibold text-forest hover:underline">Manage suppliers →</a>

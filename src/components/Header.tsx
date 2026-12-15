@@ -46,8 +46,15 @@ export function Header() {
   const { count, setOpen } = useCart();
   const path = usePathname();
   const [menu, setMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => setMenu(false), [path]);
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 40);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
 
   if (path.startsWith("/admin")) return null;
 
@@ -55,7 +62,9 @@ export function Header() {
     <>
       {/* Ticker scrolls away; only the nav bar sticks, so phones keep more screen */}
       <Ticker />
-      <header className="sticky top-0 z-30 border-b border-hair bg-paper/95 backdrop-blur">
+      {/* reading progress: a thin green line that fills as you scroll */}
+      <div aria-hidden className="scroll-progress fixed inset-x-0 top-0 z-[60] h-[3px] bg-leaf" />
+      <header className={`sticky top-0 z-30 bg-paper/95 backdrop-blur transition-shadow duration-300 ${scrolled ? "shadow-[0_6px_24px_-14px_rgba(24,32,27,0.35)]" : "shadow-[inset_0_-1px_0_var(--color-hair)]"}`}>
         <nav className="wrap flex items-center justify-between gap-3 py-3">
           <Link href="/" aria-label="Home">
             <Logo />
@@ -71,14 +80,15 @@ export function Header() {
             <button
               onClick={() => setOpen(true)}
               aria-label={`Open basket, ${count} items`}
-              className="group flex items-center gap-2 rounded-full bg-forest py-2 pl-3.5 pr-2 text-sm font-semibold text-paper transition hover:bg-forest-2 sm:pl-4"
+              data-basket-target="2"
+              className="group hidden items-center gap-2 rounded-full bg-forest py-2 pl-4 pr-2 text-sm font-semibold text-paper transition hover:bg-forest-2 active:scale-95 md:flex"
             >
               <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
                 <path d="M3 9h18l-2 10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" strokeLinejoin="round" />
                 <path d="M8 9l3-6M16 9l-3-6" strokeLinecap="round" />
               </svg>
-              <span className="hidden sm:inline">Basket</span>
-              <span className="grid h-7 min-w-7 place-items-center rounded-full bg-yolk px-1.5 text-xs font-bold text-forest tabular-nums">
+              <span>Basket</span>
+              <span key={count} className="pop grid h-7 min-w-7 place-items-center rounded-full bg-yolk px-1.5 text-xs font-bold text-forest tabular-nums">
                 {count}
               </span>
             </button>

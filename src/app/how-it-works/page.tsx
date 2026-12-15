@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Faq, HowItWorks, PageHeader, WhyCheaper } from "@/components/Sections";
 
-export const metadata: Metadata = { title: "How it works · Campus Basket" };
+export const metadata: Metadata = { title: "How it works · Stephiii" };
 
 export default function HowItWorksPage() {
   return (

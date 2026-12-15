@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import credits from "../../../public/photos/credits.json";
 
-export const metadata: Metadata = { title: "Photo credits · Campus Basket" };
+export const metadata: Metadata = { title: "Photo credits · Stephiii" };
 
 interface Credit {
   file: string;
